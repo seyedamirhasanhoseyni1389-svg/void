@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOID | ابزارهای هوشمند</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a class="logo" href="#">VOID<span>.</span></a>
+  <nav>
+    <a href="#tools">ابزارها</a>
+    <a href="#ai">هوش مصنوعی</a>
+    <a href="#about">درباره ما</a>
+  </nav>
+  <a class="nav-button" href="#ai">شروع گفتگو</a>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">✦ فضای ابزارهای هوشمند</div>
+  <h1>هر چیزی که نیاز داری،<br><span>در یک فضای واحد.</span></h1>
+  <p>
+    ابزارهای روزمره، امنیتی، توسعه و هوش مصنوعی؛
+    همه در یک پلتفرم مدرن.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#tools" class="primary-button">مشاهده ابزارها</a>
+    <a href="#ai" class="secondary-button">گفتگو با VOID AI</a>
+  </div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">VOID TOOLBOX</span>
+      <h2>ابزارهای کاربردی</h2>
+    </div>
+    <input id="search" type="search" placeholder="جستجوی ابزار...">
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="all">همه</button>
+    <button class="category" data-category="security">امنیت</button>
+    <button class="category" data-category="files">فایل و تصویر</button>
+    <button class="category" data-category="developer">توسعه‌دهندگان</button>
+    <button class="category" data-category="daily">روزمره</button>
+  </div>
+
+  <div class="tools-grid" id="toolsGrid">
+
+    <article class="tool-card" data-category="security">
+      <div class="tool-icon">🔐</div>
+      <span class="tool-label">امنیت</span>
+      <h3>رمزساز</h3>
+      <p>ساخت رمزهای عبور قوی و تصادفی.</p>
+      <button onclick="generatePassword()">ساخت رمز</button>
+      <p class="tool-result" id="passwordResult"></p>
+    </article>
+
+    <article class="tool-card" data-category="security">
+      <div class="tool-icon">🛡️</div>
+      <span class="tool-label">امنیت</span>
+      <h3>کد 2FA</h3>
+      <p>محاسبه کد یک‌بارمصرف TOTP.</p>
+      <input id="totpSecret" placeholder="کلید Base32">
+      <button onclick="generateTOTP()">ساخت کد</button>
+      <p class="tool-result" id="totpResult"></p>
+    </article>
+
+    <article class="tool-card" data-category="files">
+      <div class="tool-icon">📁</div>
+      <span class="tool-label">فایل</span>
+      <h3>مدیریت فایل</h3>
+      <p>انتخاب فایل از دستگاه و مشاهده مشخصات آن.</p>
+      <input type="file" id="fileInput">
+      <p class="tool-result" id="fileResult"></p>
+    </article>
+
+    <article class="tool-card" data-category="files">
+      <div class="tool-icon">🖼️</div>
+      <span class="tool-label">تصویر</span>
+      <h3>تغییر اندازه تصویر</h3>
+      <p>تغییر ابعاد تصویر و دریافت خروجی.</p>
+      <input type="file" id="imageInput" accept="image/*">
+      <button onclick="resizeImage()">تغییر اندازه</button>
+      <a id="downloadImage" class="download-link" hidden>دانلود تصویر</a>
+    </article>
+
+    <article class="tool-card" data-category="developer">
+      <div class="tool-icon">⌨️</div>
+      <span class="tool-label">توسعه‌دهندگان</span>
+      <h3>فرمت JSON</h3>
+      <p>مرتب‌سازی و اعتبارسنجی JSON.</p>
+      <textarea id="jsonInput" placeholder='{"name":"VOID"}'></textarea>
+      <button onclick="formatJSON()">مرتب‌سازی</button>
+      <pre class="tool-result" id="jsonResult"></pre>
+    </article>
+
+    <article class="tool-card" data-category="developer">
+      <div class="tool-icon">🔄</div>
+      <span class="tool-label">توسعه‌دهندگان</span>
+      <h3>Base64</h3>
+      <p>تبدیل متن به Base64 و برعکس.</p>
+      <textarea id="baseInput" placeholder="متن خود را وارد کنید"></textarea>
+      <button onclick="encodeBase64()">تبدیل به Base64</button>
+      <button class="secondary-small" onclick="decodeBase64()">Decode</button>
+      <p class="tool-result" id="baseResult"></p>
+    </article>
+
+    <article class="tool-card" data-category="daily">
+      <div class="tool-icon">📝</div>
+      <span class="tool-label">روزمره</span>
+      <h3>شمارش کلمات</h3>
+      <p>تعداد کلمات و حروف متن را بشمار.</p>
+      <textarea id="wordInput" placeholder="متن را وارد کنید..." oninput="countWords()"></textarea>
+      <p class="tool-result" id="wordResult">۰ کلمه</p>
+    </article>
+
+    <article class="tool-card" data-category="daily">
+      <div class="tool-icon">⏱️</div>
+      <span class="tool-label">روزمره</span>
+      <h3>تایمر تمرکز</h3>
+      <p>۲۵ دقیقه تمرکز و سپس استراحت.</p>
+      <div id="timerDisplay">25:00</div>
+      <button onclick="startTimer()">شروع</button>
+      <button class="secondary-small" onclick="resetTimer()">بازنشانی</button>
+    </article>
+
+    <article class="tool-card ai-card" data-category="all">
+      <div class="tool-icon">✦</div>
+      <span class="tool-label">هوش مصنوعی</span>
+      <h3>VOID AI</h3>
+      <p>دستیار هوشمند برای پاسخ به سوالات و کمک در کارها.</p>
+      <a href="#ai" class="card-link">رفتن به چت ←</a>
+    </article>
+
+  </div>
+</section>
+
+<section class="ai-section" id="ai">
+  <div class="ai-intro">
+    <span class="eyebrow">POWERED BY OPENAI</span>
+    <h2>با VOID AI گفتگو کن.</h2>
+    <p>سوال بپرس، ایده بگیر، متن بنویس یا برای حل مشکلاتت کمک بگیر.</p>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="ai-avatar">✦</div>
+      <div>
+        <strong>VOID AI</strong>
+        <small>دستیار هوشمند</small>
+      </div>
+      <span class="online-dot"></span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="message assistant">
+        سلام! 👋 من VOID AI هستم. چطور می‌تونم کمکت کنم؟
+      </div>
+    </div>
+
+    <form id="chatForm" class="chat-input-area">
+      <input id="chatInput" placeholder="پیامت رو بنویس..." autocomplete="off">
+      <button type="submit" id="sendButton">ارسال ↗</button>
+    </form>
+    <p class="chat-note">پاسخ‌ها توسط مدل هوش مصنوعی ارائه می‌شوند.</p>
+  </div>
+</section>
+
+<footer id="about">
+  <a class="logo" href="#">VOID<span>.</span></a>
+  <p>یک فضای ساده برای ابزارهای هوشمند.</p>
+  <small>© 2026 VOID. All rights reserved.</small>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
